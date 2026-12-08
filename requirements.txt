@@ -1,4 +1,9 @@
+fastapi==0.141.1
+uvicorn==0.52.4
+streamlit==1.63.0
+requests==2.34.2
 groq
-pytest==9.1.1
 python-dotenv
-sentences-transformer
+sentence-transformers==6.0.1
+scikit-learn
+pytest==9.1.1

@@ -1,10 +1,12 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from groq import Groq
 
 
-load_dotenv()
+# Load .env from the project root so it works regardless of working directory
+load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent.parent / ".env")
 
 
 def get_client() -> Groq:

@@ -1,10 +1,16 @@
+from pathlib import Path
+
 from src.services.knowledge_base import load_knowledge_base
 from src.services.semantic_retriever import semantic_retrieve
 from src.services.llm import generate_response
 
 
+# Resolve FAQ path relative to this file so it works from any working directory
+KB_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "faq.txt"
+
+
 def answer_question(question: str) -> str:
-    knowledge_base = load_knowledge_base("data/faq.txt")
+    knowledge_base = load_knowledge_base(str(KB_PATH))
 
     relevant_sections = semantic_retrieve(
         question,
@@ -16,7 +22,10 @@ def answer_question(question: str) -> str:
 
     context = "\n\n".join(relevant_sections)
 
-    return generate_response(
-        question,
-        context,
-    )
+    try:
+        return generate_response(
+            question,
+            context,
+        )
+    except Exception:
+        return "I'm sorry, I'm having trouble generating a response right now. Please try again later."
